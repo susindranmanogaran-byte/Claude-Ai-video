@@ -1,0 +1,34 @@
+{
+  "fps": 30,
+  "bpm": 100,
+  "framesPerBeat": 18,
+  "durationInFrames": 1800,
+  "chapters": [
+    { "from": 216, "num": "01", "title": "THE CROSSING" },
+    { "from": 378, "num": "02", "title": "BY THE SEA" },
+    { "from": 810, "num": "03", "title": "INTO THE GREEN" },
+    { "from": 1440, "num": "04", "title": "CITY MEETS SKY" }
+  ],
+  "shots": [
+    { "id": "h1", "src": "clip01 21.00s", "frames": 18, "note": "hook - boat wake" },
+    { "id": "h2", "src": "clip03 30.00s", "frames": 18, "note": "hook - top-down road" },
+    { "id": "h3", "src": "clip05 14.00s", "frames": 18, "note": "hook - hill highway" },
+    { "id": "h4", "src": "clip02 20.00s", "frames": 18, "note": "hook - seafront crowd" },
+    { "id": "h5", "src": "clip06 32.00s", "frames": 36, "note": "hook - PENANG slam" },
+    { "id": "s02", "src": "clip04 8.00s", "frames": 108, "note": "title - city to sea" },
+    { "id": "s03", "src": "clip01 9.75s", "frames": 63, "note": "bridge traffic" },
+    { "id": "s04", "src": "clip01 14.00s", "frames": 45, "note": "viaduct pan" },
+    { "id": "s05", "src": "clip01 15.70s", "frames": 54, "note": "boat wake" },
+    { "id": "s06", "src": "clip02 15.00s", "frames": 108, "note": "seafront crowd" },
+    { "id": "s07", "src": "clip02 4.00s", "frames": 72, "note": "seafront wide" },
+    { "id": "s08", "src": "clip03 0.00s", "frames": 144, "note": "top-down food trucks" },
+    { "id": "s09", "src": "clip03 13.00s", "frames": 108, "note": "top-down rise" },
+    { "id": "s10", "src": "clip04 0.00s", "frames": 144, "note": "tower in forest top-down" },
+    { "id": "s11", "src": "clip05 4.00s", "frames": 180, "note": "rainforest hills" },
+    { "id": "s12", "src": "clip06 14.00s", "frames": 162, "note": "tower reveal" },
+    { "id": "s13", "src": "clip06 27.00s", "frames": 144, "note": "winding roads" },
+    { "id": "s14", "src": "clip07 0.00s", "frames": 144, "note": "golf green to city" },
+    { "id": "s15", "src": "clip01 18.55s", "frames": 36, "note": "creator shot" },
+    { "id": "s16", "src": "clip07 9.00s", "frames": 180, "note": "skyline - outro" }
+  ]
+}

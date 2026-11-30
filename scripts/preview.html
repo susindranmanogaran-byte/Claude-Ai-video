@@ -1,0 +1,131 @@
+<title>Penang Reel Preview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="app.css">
+<style>
+/* VOICE everyday: a screening room for a travel reel draft
+   IDEA an editor's review bay: the phone-sized cut on the left, the edit decision notes on the right
+   PICTURE the live Remotion player itself (9:16) plus a true-scale timeline strip of the 60s cut
+   COLOUR fixed night palette: deep sea ink #071318, Penang sea teal #3fc9b6, sunset gold #ffc66e
+   TYPE Anton for the name, Inter for everything else (both shipped with the bundle)
+   LAYOUT laptop: player column ~400px + notes column; phone: title, player, toggles, notes */
+:root{color-scheme:dark;--bg:#071318;--panel:#0d2027;--line:#1d3a43;--ink:#eef3f1;--mute:#9fb6b4;--teal:#3fc9b6;--gold:#ffc66e;--red:#ff5c7a}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:16px/1.55 Inter,Helvetica,Arial,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-bottom:22px}
+h1{font:400 clamp(40px,6vw,60px)/1 Anton,Impact,sans-serif;letter-spacing:.01em;margin:0}
+h1 span{color:var(--gold)}
+.sub{color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.left{position:sticky;top:16px}
+.phone{border-radius:28px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(0,0,0,.5)}
+.toggles{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px}
+.tog{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px;min-height:44px}
+.tog input{position:absolute;opacity:0;width:1px;height:1px}
+.knob{width:42px;height:24px;border-radius:12px;background:var(--line);position:relative;transition:background .2s;flex:none}
+.knob::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.tog input:checked+.knob{background:var(--teal)}
+.tog input:checked+.knob::after{transform:translateX(18px)}
+.tog input:focus-visible+.knob{outline:2px solid var(--gold);outline-offset:2px}
+.hint{color:var(--mute);font-size:14px;margin:6px 0 0}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px}
+section{padding:22px 0;border-top:1px solid var(--line)}
+section:first-child{border-top:0;padding-top:0}
+.strip{display:flex;height:54px;border-radius:8px;overflow:hidden;gap:2px}
+.strip div{display:flex;align-items:flex-end;padding:6px 8px;font-size:13px;font-weight:700;color:#06161a;white-space:nowrap;overflow:hidden}
+.ticks{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.fact b{display:block;font:400 34px/1.1 Anton,Impact,sans-serif;color:var(--gold)}
+.fact span{color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:14px}
+td.t{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--teal)}
+ul{margin:0;padding-left:20px}
+li{margin:4px 0}
+.k{color:var(--gold);font-weight:700}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.left{position:static;max-width:420px;margin:0 auto;width:100%}}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>PENANG <span>REEL</span></h1>
+    <p class="sub">Draft preview, 0:60, 1080×1920. Live Remotion composition, not rendered.</p>
+  </header>
+
+  <div class="grid">
+    <div class="left">
+      <div id="player"></div>
+      <p class="hint">Tap the player to play with sound. Use the toggles to check the safe zones and compare the colour grade before and after.</p>
+    </div>
+
+    <div>
+      <section>
+        <h2>The cut: 202s of footage down to 60s</h2>
+        <div class="strip" aria-label="Timeline of the 60 second edit">
+          <div style="flex:3.6;background:#ff5c7a">Hook</div>
+          <div style="flex:3.6;background:#ffc66e">Title</div>
+          <div style="flex:5.4;background:#3fc9b6">01 Crossing</div>
+          <div style="flex:14.4;background:#7fe3d6">02 By the sea</div>
+          <div style="flex:21;background:#9ad97a">03 Into the green</div>
+          <div style="flex:4.8;background:#8fb8ff">04 Sky</div>
+          <div style="flex:1.2;background:#eef3f1" title="Behind the lens"></div>
+          <div style="flex:6;background:#ffc66e">Outro</div>
+        </div>
+        <div class="ticks"><span>0s</span><span>15s</span><span>30s</span><span>45s</span><span>60s</span></div>
+        <div class="facts">
+          <div class="fact"><b>7</b><span>source clips</span></div>
+          <div class="fact"><b>20</b><span>shots kept</span></div>
+          <div class="fact"><b>142s</b><span>cut away</span></div>
+          <div class="fact"><b>100</b><span>BPM cut grid</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Transcript: there is no speech, so the cuts follow the visuals</h2>
+        <div class="scroll"><table>
+          <thead><tr><th>Clip</th><th>Audio found</th><th>Kept?</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Copyrighted pop song with vocals ("the angels up in the clouds…")</td><td>Muted (would get the reel muted)</td></tr>
+            <tr><td>2</td><td>Music only</td><td>Muted</td></tr>
+            <tr><td>3</td><td>"This is air traffic control, you're cleared for takeoff", then music</td><td>Muted</td></tr>
+            <tr><td>4–7</td><td>No audio track</td><td>n/a</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint">Replaced with an original 100 BPM music bed and a sound-effects kit, all synthesized from scratch, so nothing in the reel is copyrighted.</p>
+      </section>
+
+      <section>
+        <h2>What was thrown out</h2>
+        <div class="scroll"><table>
+          <thead><tr><th>Clip</th><th>Removed</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="t">0–9.7s</td><td>"Rotate your phone" card, black frames, old baked-in CINEMATIC title</td></tr>
+            <tr><td>1</td><td class="t">12–14, 17.5–18.5s</td><td>Red light-leak flashes from the old edit</td></tr>
+            <tr><td>1</td><td class="t">20–21, 21.6–27s</td><td>Black frame, then blank water (dead air)</td></tr>
+            <tr><td>2</td><td class="t">0–4, 6.4–15, 21–25s</td><td>Kid/upside-down opener, empty water, repeat pass</td></tr>
+            <tr><td>3</td><td class="t">4.8–13, 16.6–61s</td><td>Same top-down drift repeated (one 0.6s flash kept for the hook)</td></tr>
+            <tr><td>5, 6</td><td class="t">slow starts</td><td>Nothing happens until the reveal</td></tr>
+            <tr><td>1</td><td class="t">fixed</td><td>Was exported sideways; rotated upright</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section>
+        <h2>Hook, graphics, sound and grade</h2>
+        <ul>
+          <li><span class="k">Hook, 0–3.6s:</span> four 0.6s whip cuts with flashes; "YOU'VE NEVER SEEN" pops in word by word, then "PENANG" slams in with a glitch, "like this." follows, and a riser builds into the drop.</li>
+          <li><span class="k">Motion graphics:</span> "Pearl of the Orient" title with typed GPS coordinates and a pin drop; four chapter cards; word-by-word captions with highlighted keywords; drone viewfinder HUD that pulses on the beat; gold progress bar; a "behind the lens" card on your shot; save-and-follow outro.</li>
+          <li><span class="k">Sound:</span> whooshes on chapter whips, ticks on captions, impacts on the drop and outro, a shutter on your shot, and shimmer on the reveals.</li>
+          <li><span class="k">Grade:</span> lifted contrast and saturation, teal shadows and warm amber mids, a vignette and fine film grain. Turn it off with the toggle to compare.</li>
+          <li><span class="k">Safe zone:</span> all text and key footage sit between 220px from the top and 420px from the bottom, and stay 140px clear of the TikTok/IG button rail on the right.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
