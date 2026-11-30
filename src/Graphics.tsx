@@ -310,13 +310,13 @@ export const ChapterTag: React.FC<{ num: string; title: string; dur: number }> =
 export type Caption = { from: number; to: number; text: string; hi: string[] };
 
 export const CAPTIONS: Caption[] = [
-  { from: 222, to: 324, text: "Where the island meets the mainland", hi: ["island"] },
-  { from: 324, to: 378, text: "Every crossing, a postcard", hi: ["postcard"] },
-  { from: 384, to: 558, text: "Sea breeze. Street food. Good company.", hi: ["Street", "food."] },
-  { from: 558, to: 810, text: "From above, the island comes alive", hi: ["alive"] },
-  { from: 816, to: 1134, text: "Rainforest wrapped around the city", hi: ["Rainforest"] },
-  { from: 1134, to: 1440, text: "Homes tucked into the hills", hi: ["hills"] },
-  { from: 1446, to: 1584, text: "Where the city meets the sky", hi: ["sky"] },
+  { from: 258, to: 342, text: "Where the island meets the mainland", hi: ["island"] },
+  { from: 342, to: 396, text: "Every crossing, a postcard", hi: ["postcard"] },
+  { from: 402, to: 648, text: "Sea breeze. Street food. Good company.", hi: ["Street", "food."] },
+  { from: 648, to: 1026, text: "From above, the island comes alive", hi: ["alive"] },
+  { from: 1032, to: 1422, text: "Rainforest wrapped around the city", hi: ["Rainforest"] },
+  { from: 1422, to: 1818, text: "Homes tucked into the hills", hi: ["hills"] },
+  { from: 1824, to: 1998, text: "Where the city meets the sky", hi: ["sky"] },
 ];
 
 export const CaptionLine: React.FC<{ c: Caption }> = ({ c }) => {
@@ -372,11 +372,12 @@ export const CaptionLine: React.FC<{ c: Caption }> = ({ c }) => {
 export const Hud: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const inGroove = f >= 216 && f < 1584;
+  const M = timeline.markers;
+  const inGroove = f >= M.titleEnd && f < M.creator;
   const beatPhase = (f % timeline.framesPerBeat) / timeline.framesPerBeat;
   const pulse = inGroove ? Math.exp(-beatPhase * 7) : 0;
-  const o = interpolate(f, [108, 120, 1610, 1622], [0, 1, 1, 0], clamp);
-  const t = Math.max(0, f - 108);
+  const o = interpolate(f, [M.hookEnd, M.hookEnd + 12, M.outro - 10, M.outro + 2], [0, 1, 1, 0], clamp);
+  const t = Math.max(0, f - M.hookEnd);
   const tc = `${String(Math.floor(t / fps / 60)).padStart(2, "0")}:${String(Math.floor(t / fps) % 60).padStart(2, "0")}:${String(t % fps).padStart(2, "0")}`;
   const inset = 28 - pulse * 6;
   const arm = 46;
@@ -454,7 +455,7 @@ export const Hud: React.FC = () => {
 export const Progress: React.FC = () => {
   const f = useCurrentFrame();
   const total = timeline.durationInFrames;
-  const o = interpolate(f, [108, 120], [0, 1], clamp);
+  const o = interpolate(f, [timeline.markers.hookEnd, timeline.markers.hookEnd + 12], [0, 1], clamp);
   return (
     <div
       style={{

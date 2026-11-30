@@ -239,11 +239,13 @@ def sub(midi, dur):
 
 
 TOTAL_BEATS = int(round(TOTAL / BEAT))  # 100
-HOOK_END = 6
-MAIN_START = 12
-BREAK = TL["shots"] and 88
-OUTRO = 90
-LIFT = 45
+FPB = TL["framesPerBeat"]
+MK = TL["markers"]
+HOOK_END = MK["hookEnd"] // FPB
+MAIN_START = MK["titleEnd"] // FPB
+BREAK = MK["creator"] // FPB
+OUTRO = MK["outro"] // FPB
+LIFT = MK["lift"] // FPB
 
 # hook: low drone + ticking 16ths, builds into the drop
 drone_t = t_(beat_t(HOOK_END))

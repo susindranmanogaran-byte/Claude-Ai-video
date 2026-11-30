@@ -47,6 +47,7 @@ const SFX_LEN: Record<string, number> = {
   sfx_riser: 110,
 };
 
+const M = timeline.markers;
 const chapterFroms = timeline.chapters.map((c) => c.from);
 
 /** Every sound effect, frame-accurate against the cut list. */
@@ -56,9 +57,8 @@ const SFX: Sfx[] = [
   { at: 3, file: "sfx_tick", vol: 0.8 },
   { at: 12, file: "sfx_tick", vol: 0.8 },
   { at: 21, file: "sfx_tick", vol: 0.8 },
-  { at: 16, file: "sfx_whoosh", vol: 0.35 },
-  { at: 34, file: "sfx_whoosh", vol: 0.35 },
-  { at: 52, file: "sfx_whoosh", vol: 0.35 },
+  { at: 32, file: "sfx_whoosh", vol: 0.4 },
+  { at: 68, file: "sfx_whoosh", vol: 0.4 },
   { at: 72, file: "sfx_glitch", vol: 0.7 },
   { at: 72, file: "sfx_impact", vol: 0.45 },
   { at: 84, file: "sfx_pop", vol: 0.5 },
@@ -76,16 +76,19 @@ const SFX: Sfx[] = [
   // caption pops
   ...CAPTIONS.map((c) => ({ at: c.from, file: "sfx_tick", vol: 0.35 })),
   // creator shot: camera shutter + flash
-  { at: 1584, file: "sfx_shutter", vol: 0.9 },
+  { at: M.creator, file: "sfx_shutter", vol: 0.9 },
   // outro
-  { at: 1612, file: "sfx_whoosh_rev", vol: 0.6 },
-  { at: 1620, file: "sfx_impact", vol: 0.9 },
-  { at: 1650, file: "sfx_shimmer", vol: 0.45 },
-  { at: 1652, file: "sfx_pop", vol: 0.45 },
+  { at: M.outro - 8, file: "sfx_whoosh_rev", vol: 0.6 },
+  { at: M.outro, file: "sfx_impact", vol: 0.9 },
+  { at: M.outro + 30, file: "sfx_shimmer", vol: 0.45 },
+  { at: M.outro + 32, file: "sfx_pop", vol: 0.45 },
 ];
 
 export const PenangReel: React.FC<ReelProps> = ({ showSafeZone, grade, musicVolume, sfxVolume }) => {
-  const chapterEnds = [...chapterFroms.slice(1), 1584];
+  const chapterEnds = [...chapterFroms.slice(1), M.creator];
+  const titleDur = M.titleEnd - M.hookEnd;
+  const creatorDur = M.outro - M.creator;
+  const outroDur = timeline.durationInFrames - M.outro;
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <Footage grade={grade} />
@@ -94,13 +97,13 @@ export const PenangReel: React.FC<ReelProps> = ({ showSafeZone, grade, musicVolu
       <Hud />
       <Progress />
 
-      <Sequence from={0} durationInFrames={108} name="Hook">
+      <Sequence from={0} durationInFrames={M.hookEnd} name="Hook">
         <Hook />
       </Sequence>
-      <Sequence from={108} durationInFrames={108} name="Title card">
-        <TitleCard dur={108} />
+      <Sequence from={M.hookEnd} durationInFrames={titleDur} name="Title card">
+        <TitleCard dur={titleDur} />
       </Sequence>
-      <Sequence from={108} durationInFrames={8} name="Drop flash">
+      <Sequence from={M.hookEnd} durationInFrames={8} name="Drop flash">
         <Flash peak={0.9} len={8} />
       </Sequence>
 
@@ -116,23 +119,23 @@ export const PenangReel: React.FC<ReelProps> = ({ showSafeZone, grade, musicVolu
         </Sequence>
       ))}
 
-      <Sequence from={1584} durationInFrames={36} name="Creator">
-        <Creator dur={36} />
+      <Sequence from={M.creator} durationInFrames={creatorDur} name="Creator">
+        <Creator dur={creatorDur} />
       </Sequence>
-      <Sequence from={1584} durationInFrames={6} name="Shutter flash">
+      <Sequence from={M.creator} durationInFrames={6} name="Shutter flash">
         <Flash peak={1} len={6} />
       </Sequence>
-      <Sequence from={1620} durationInFrames={180} name="Outro">
-        <Outro dur={180} />
+      <Sequence from={M.outro} durationInFrames={outroDur} name="Outro">
+        <Outro dur={outroDur} />
       </Sequence>
-      <Sequence from={1620} durationInFrames={8} name="Outro flash">
+      <Sequence from={M.outro} durationInFrames={8} name="Outro flash">
         <Flash peak={0.8} len={8} />
       </Sequence>
 
       {/* ---------------- audio ---------------- */}
       <Audio
         src={asset("audio/music.mp3")}
-        volume={(f) => musicVolume * interpolate(f, [1584, 1590, 1614, 1620], [1, 0.55, 0.55, 1], {
+        volume={(f) => musicVolume * interpolate(f, [M.creator, M.creator + 6, M.outro - 6, M.outro], [1, 0.55, 0.55, 1], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         })}

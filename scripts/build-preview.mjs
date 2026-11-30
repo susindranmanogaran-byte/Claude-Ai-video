@@ -22,15 +22,13 @@ await build({
   jsx: "automatic",
 });
 
-// lighter preview proxies (720p wide) so the page loads fast
-for (const f of readdirSync(path.join(root, "public/media"))) {
-  execFileSync("ffmpeg", [
-    "-v", "error", "-y", "-i", path.join(root, "public/media", f),
-    "-vf", "scale=720:-2", "-c:v", "libx264", "-preset", "medium", "-crf", "25",
-    "-g", "10", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an",
-    path.join(out, "media", f),
-  ]);
-}
+// one continuous footage stream, 2-pass so it fits the 15MB-per-file artifact limit
+const src = path.join(root, "public/media/footage.mp4");
+const dst = path.join(out, "media/footage.mp4");
+const common = ["-c:v", "libx264", "-preset", "slow", "-b:v", "1450k", "-maxrate", "2200k", "-bufsize", "3000k", "-g", "30", "-an"];
+execFileSync("ffmpeg", ["-v", "error", "-y", "-i", src, ...common, "-pass", "1", "-passlogfile", path.join(out, "x264"), "-f", "null", "/dev/null"]);
+execFileSync("ffmpeg", ["-v", "error", "-y", "-i", src, ...common, "-pass", "2", "-passlogfile", path.join(out, "x264"), "-pix_fmt", "yuv420p", "-movflags", "+faststart", dst]);
+for (const f of readdirSync(out)) if (f.startsWith("x264")) rmSync(path.join(out, f));
 cpSync(path.join(root, "public/audio"), path.join(out, "audio"), { recursive: true });
 cpSync(path.join(root, "public/grain"), path.join(out, "grain"), { recursive: true });
 copyFileSync(path.join(root, "scripts/preview.html"), path.join(out, "index.html"));
