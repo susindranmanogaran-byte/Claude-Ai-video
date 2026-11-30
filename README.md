@@ -1,11 +1,11 @@
 # Penang reel (Remotion)
 
-60s 9:16 drone reel of Penang for TikTok / Instagram Reels, built in Remotion.
+75s 9:16 drone reel of Penang for TikTok / Instagram Reels, built in Remotion.
 
 ## Setup
 1. Download the 7 source clips from the Drive folder into `raw/` as `clip01.mp4` … `clip07.mp4` (in time order).
 2. `npm install`
-3. `bash scripts/cut-proxies.sh` cuts the 20 shots listed in `src/timeline.json` into `public/media/`.
+3. `python3 scripts/cut_footage.py` cuts the shots listed in `src/timeline.json` into one sharpened stream, `public/media/footage.mp4`.
 4. `python3 scripts/synth_audio.py` regenerates the original music bed and SFX (already committed in `public/audio/`).
 
 ## Use
